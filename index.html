@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Royal Wedding | 03 July 2026</title>
+    <meta name="description" content="Join us to celebrate the royal Maharashtrian wedding.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Audio Player -->
+    <audio id="bgMusic" loop>
+        <source src="ranjha_instrumental.mp3" type="audio/mpeg">
+    </audio>
+    <!-- Language Switcher Button -->
+    <div class="lang-switcher">
+        <button id="langToggle" class="lang-toggle-btn">English</button>
+    </div>
+
+    <button id="muteBtn" class="mute-btn hidden" aria-label="Toggle Music">
+        <i class="fas fa-volume-up"></i>
+    </button>
+
+    <!-- Flower Petals Canvas -->
+    <canvas id="petalsCanvas"></canvas>
+
+    <!-- Opening Scene / Envelope -->
+    <div id="envelope" class="envelope-overlay">
+        <div class="envelope-card">
+            <div class="card-front">
+                <!-- Inner Border Frame -->
+                <div class="card-inner-frame"></div>
+                
+                <!-- Corner Ornaments -->
+                <div class="corner-ornament top-left"></div>
+                <div class="corner-ornament top-right"></div>
+                <div class="corner-ornament bottom-left"></div>
+                <div class="corner-ornament bottom-right"></div>
+
+                <!-- Ganesha SVG and invocation -->
+                <div class="ganesha-container">
+                    <svg viewBox="0 0 100 120" class="ganesha-svg" width="65" height="78">
+                        <path d="M50,10 L43,28 L57,28 Z" />
+                        <path d="M46,20 L54,20" />
+                        <path d="M37,28 L63,28" />
+                        <path d="M37,28 C30,28 28,40 35,46 C38,49 41,40 41,36" />
+                        <path d="M63,28 C70,28 72,40 65,46 C62,49 59,40 59,36" />
+                        <path d="M47,32 C47,28 53,28 53,32 C53,44 42,42 42,56 C42,72 58,72 58,60 C58,55 54,54 54,58 C54,64 48,64 48,57 C48,49 52,49 52,40" />
+                        <path d="M50,22 L50,26 M48,24 L52,24" stroke-width="2" />
+                        <circle cx="63" cy="60" r="3" fill="var(--color-gold)" stroke="none" />
+                    </svg>
+                    <div class="ganesha">॥ श्री गणेशाय नमः ॥</div>
+                </div>
+
+                <h2>
+                    <span class="lang-mr">लग्नपत्रिका</span>
+                    <span class="lang-en">Wedding Invitation</span>
+                </h2>
+                
+                <div class="envelope-couple-names">
+                    <span class="lang-mr">प्रसाद आणि अर्पिता</span>
+                    <span class="lang-en">Prasad & Arpita</span>
+                </div>
+
+                <button id="openBtn" class="btn-premium">
+                    <span class="lang-mr">निमंत्रण स्वीकारा</span>
+                    <span class="lang-en">Open Invitation</span>
+                </button>
+            </div>
+            <div class="card-inside"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="mainContent" class="hidden">
+        
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section glass-panel reveal">
+            <div class="hero-container">
+                <div class="hero-image-side">
+                    <div class="watercolor-frame-container">
+                        <!-- Watercolor blur backgrounds -->
+                        <div class="watercolor-bg"></div>
+                        <!-- Couple Photo -->
+                        <div class="watercolor-frame">
+                            <img src="prewed4.jpg" alt="Prasad & Arpita" class="hero-photo">
+                        </div>
+                        <!-- SVG Leaf Branch Overlay Left (Arch + Leaves) -->
+                        <svg viewBox="0 0 200 300" class="gold-leaf-svg leaf-left">
+                            <defs>
+                                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#AA8A2A" />
+                                    <stop offset="50%" stop-color="#D4AF37" />
+                                    <stop offset="100%" stop-color="#F4E2A8" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Elegant Gold Arch Line -->
+                            <path d="M190,10 C100,20 20,80 20,180 C20,240 50,280 100,295" stroke="url(#goldGrad)" stroke-width="1.8" fill="none" opacity="0.85"/>
+                            
+                            <!-- Leaves branching off the arch top-left -->
+                            <path d="M70,55 Q50,30 65,10 Q80,25 70,55" fill="url(#goldGrad)"/>
+                            <path d="M85,45 Q95,20 110,30 Q100,50 85,45" fill="url(#goldGrad)"/>
+                            <path d="M105,35 Q125,15 135,30 Q120,45 105,35" fill="url(#goldGrad)"/>
+                            <path d="M130,25 Q145,5 155,18 Q145,33 130,25" fill="url(#goldGrad)"/>
+                            
+                            <!-- Leaves branching off mid-left -->
+                            <path d="M45,100 Q25,85 30,70 Q45,80 45,100" fill="url(#goldGrad)"/>
+                            <path d="M30,135 Q10,120 18,105 Q30,115 30,135" fill="url(#goldGrad)"/>
+                            <path d="M22,170 Q2,160 10,145 Q20,150 22,170" fill="url(#goldGrad)"/>
+                        </svg>
+                        
+                        <!-- SVG Leaf Branch Overlay Bottom Right -->
+                        <svg viewBox="0 0 200 200" class="gold-leaf-svg leaf-right">
+                            <!-- Leaves sweeping up and right -->
+                            <path d="M20,180 Q90,165 170,95" stroke="url(#goldGrad)" stroke-width="1.8" fill="none"/>
+                            <!-- Leaves along the stem -->
+                            <path d="M45,172 Q25,145 50,150 Q65,165 45,172" fill="url(#goldGrad)"/>
+                            <path d="M75,162 Q70,125 90,135 Q95,152 75,162" fill="url(#goldGrad)"/>
+                            <path d="M105,148 Q110,110 125,122 Q120,138 105,148" fill="url(#goldGrad)"/>
+                            <path d="M135,130 Q150,95 160,110 Q150,125 135,130" fill="url(#goldGrad)"/>
+                            <path d="M160,105 Q180,75 185,90 Q173,100 160,105" fill="url(#goldGrad)"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="hero-content-side">
+                    <div class="ganesha-hero">॥ श्री गणेशाय नमः ॥</div>
+                    <div class="marathi-title lang-mr" style="font-size: 1.4rem; max-width: 600px; line-height: 1.6; margin-bottom: 2rem;">
+                        आपणांस कळविण्यास आनंद होत आहे की, आमच्या लाडक्या मुलाचा शुभविवाह सोहळा खालील शुभमुहूर्तावर संपन्न होत आहे. आपण सहकुटुंब उपस्थित राहून वधू-वरास शुभाशीर्वाद द्यावेत, ही नम्र विनंती.
+                    </div>
+                    <div class="marathi-title lang-en" style="font-size: 1.25rem; max-width: 600px; line-height: 1.6; margin-bottom: 2rem; font-family: var(--font-text); font-weight: 300; letter-spacing: 0.5px;">
+                        We are pleased to invite you to the auspicious wedding ceremony of our beloved children. Please join us with your family to bless the couple as they begin their journey together.
+                    </div>
+                    <div class="couple-names">
+                        <span class="name">
+                            <span class="lang-mr">चि. प्रसाद</span>
+                            <span class="lang-en">Prasad</span>
+                        </span>
+                        <span class="ampersand">&amp;</span>
+                        <span class="name">
+                            <span class="lang-mr">चि.सौ.का. अर्पिता</span>
+                            <span class="lang-en">Arpita</span>
+                        </span>
+                    </div>
+                    <p class="date-hero">
+                        <span class="lang-mr">०३ जुलै २०२६</span>
+                        <span class="lang-en">03 July 2026</span>
+                    </p>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span>
+                    <span class="lang-mr">खाली स्क्रोल करा</span>
+                    <span class="lang-en">Scroll to explore</span>
+                </span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- Bride & Groom Section -->
+        <section id="couple" class="couple-section reveal">
+            <div class="section-title">
+                <h2>
+                    <span class="lang-mr">वर आणि वधू</span>
+                    <span class="lang-en">The Bride & Groom</span>
+                </h2>
+                <div class="title-separator"></div>
+            </div>
+            <div class="couple-container">
+                <div class="person-card">
+                    <div class="image-frame">
+                        <img src="groom.jpg" alt="The Groom">
+                        <div class="frame-border"></div>
+                    </div>
+                    <h3>
+                        <span class="lang-mr">चि. प्रसाद</span>
+                        <span class="lang-en">Chi. Prasad</span>
+                    </h3>
+                    <div class="lang-mr" style="line-height: 1.8; font-size: 0.95rem; color: #555;">
+                        श्री राजेशराव डिगांबरराव नागरे यांचा मुलगा<br>
+                        रा. बारलिंगा, ता. बाळापूर, जि. अकोला<br><br>
+                        <strong>नातु:</strong> कै. डिगांबरराव अवधुतराव नागरे<br>
+                        <strong>भाचा:</strong> श्री. अनिल विठ्ठलराव चौधरी (नखेगाव)
+                    </div>
+                    <div class="lang-en" style="line-height: 1.8; font-size: 0.95rem; color: #555;">
+                        Son of Shri Rajeshrao Digambarrao Nagre & Mrs. Nanda Rajeshrao Nagre<br>
+                        Res. Barlinga, Tq. Balapur, Dist. Akola<br><br>
+                        <strong>Grandson of:</strong> Late Digambarrao Avadhutrao Nagre<br>
+                        <strong>Nephew of:</strong> Shri Anil Vitthalrao Choudhary (Res. Nakhegaon)
+                    </div>
+                </div>
+                <div class="heart-separator">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="person-card">
+                    <div class="image-frame">
+                        <img src="bride.jpg" alt="The Bride">
+                        <div class="frame-border"></div>
+                    </div>
+                    <h3>
+                        <span class="lang-mr">चि.सौ.का. अर्पिता</span>
+                        <span class="lang-en">Chi. Sau. Ka. Arpita</span>
+                    </h3>
+                    <div class="lang-mr" style="line-height: 1.8; font-size: 0.95rem; color: #555;">
+                        कै. नागोराव भिमराव जायभाये यांची कन्या<br>
+                        रा. पुंडा, ता. अकोट, जि. अकोला<br>
+                        (ह.मु. सरस्वती नगर, अकोट)<br><br>
+                        <strong>भाची:</strong> श्री. रमेशराव शंकरराव उगले (सावरगाव)
+                    </div>
+                    <div class="lang-en" style="line-height: 1.8; font-size: 0.95rem; color: #555;">
+                        Daughter of Late Nagorao Bhimrao Jaybhaye & Mrs. Sangita Nagorao Jaybhaye<br>
+                        Res. Punda, Tq. Akot, Dist. Akola<br>
+                        (Presently at Saraswati Nagar, Akot)<br><br>
+                        <strong>Niece of:</strong> Shri Rameshrao Shankarrao Ugale (Res. Savargaon)
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Details Section -->
+        <section id="details" class="details-section reveal">
+            <div class="section-title">
+                <h2>
+                    <span class="lang-mr">लग्नाचे तपशील</span>
+                    <span class="lang-en">Wedding Details</span>
+                </h2>
+                <div class="title-separator"></div>
+            </div>
+            <div class="details-grid">
+                <button id="dateCard" class="detail-card glass-card interactive-card" aria-label="Wedding Date. Click to add to calendar.">
+                    <i class="fas fa-calendar-alt icon-gold"></i>
+                    <h3>
+                        <span class="lang-mr">तारीख</span>
+                        <span class="lang-en">Date</span>
+                    </h3>
+                    <p>
+                        <span class="lang-mr">०३ जुलै २०२६</span>
+                        <span class="lang-en">03 July 2026</span>
+                    </p>
+                    <p class="sub-text">
+                        <span class="lang-mr">शुक्रवार</span>
+                        <span class="lang-en">Friday</span>
+                    </p>
+                </button>
+
+                <div class="detail-card glass-card">
+                    <i class="fas fa-clock icon-gold"></i>
+                    <h3>
+                        <span class="lang-mr">विवाह मुहूर्त</span>
+                        <span class="lang-en">Muhurt</span>
+                    </h3>
+                    <p>
+                        <span class="lang-mr">दुपारी १२:२६ वा.</span>
+                        <span class="lang-en">12:26 PM</span>
+                    </p>
+                    <p class="sub-text">
+                        <span class="lang-mr">अभिजित मुहूर्त</span>
+                        <span class="lang-en">Auspicious Time</span>
+                    </p>
+                </div>
+                <button id="venueCard" class="detail-card glass-card interactive-card" aria-label="Wedding Venue. Click to view location.">
+                    <i class="fas fa-map-marker-alt icon-gold"></i>
+                    <h3>
+                        <span class="lang-mr">लग्न स्थळ</span>
+                        <span class="lang-en">Venue</span>
+                    </h3>
+                    <p>
+                        <span class="lang-mr">सत्यम पॅलेस</span>
+                        <span class="lang-en">Satyam Palace</span>
+                    </p>
+                    <p class="sub-text">
+                        <span class="lang-mr">अकोला रोड, अकोट</span>
+                        <span class="lang-en">Akola Road, Akot</span>
+                    </p>
+                </button>
+            </div>
+        </section>
+
+        <!-- Countdown Section -->
+        <section id="countdown" class="countdown-section reveal">
+            <h2>
+                <span class="lang-mr">लग्न सोहळा सुरू होण्यास उर्वरित वेळ</span>
+                <span class="lang-en">The Journey Begins In</span>
+            </h2>
+            <div class="timer-container">
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <label>
+                        <span class="lang-mr">दिवस</span>
+                        <span class="lang-en">Days</span>
+                    </label>
+                </div>
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <label>
+                        <span class="lang-mr">तास</span>
+                        <span class="lang-en">Hours</span>
+                    </label>
+                </div>
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <label>
+                        <span class="lang-mr">मिनिटे</span>
+                        <span class="lang-en">Minutes</span>
+                    </label>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <label>
+                        <span class="lang-mr">सेकंड</span>
+                        <span class="lang-en">Seconds</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Family & Invitees Section -->
+        <section id="family" class="family-section reveal">
+            <div class="section-title">
+                <h2>
+                    <span class="lang-mr">स्नेहांकित निमंत्रण</span>
+                    <span class="lang-en">With Best Compliments</span>
+                </h2>
+                <div class="title-separator"></div>
+            </div>
+            
+            <div class="invitees-wrapper">
+                
+                <!-- Well Wishers / कृपाभिलाषी -->
+                <div class="invitees-card-panel glass-card">
+                    <h3>
+                        <span class="lang-mr">कृपाभिलाषी</span>
+                        <span class="lang-en">Well Wishers</span>
+                    </h3>
+                    <ul class="names-flex-list">
+                        <li>
+                            <span class="lang-mr">श्री शेषराव किसनराव नागरे</span>
+                            <span class="lang-en">Shri Sheshrao Kisanrao Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री रंगराव रामराव नागरे</span>
+                            <span class="lang-en">Shri Rangrao Ramrao Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री विठ्ठलराव रामराव नागरे</span>
+                            <span class="lang-en">Shri Vitthalrao Ramrao Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री दत्तराव अवधुतराव नागरे</span>
+                            <span class="lang-en">Shri Dattarao Avadhutrao Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री तेजराव किसनराव नागरे</span>
+                            <span class="lang-en">Shri Tejrao Kisanrao Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री भोजराव किसनराव नागरे</span>
+                            <span class="lang-en">Shri Bhojrao Kisanrao Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री निळकंठराव किसनराव नागरे</span>
+                            <span class="lang-en">Shri Nilkanthrao Kisanrao Nagre</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Invited By / आपले विनीत -->
+                <div class="invitees-card-panel glass-card">
+                    <h3>
+                        <span class="lang-mr">आपले विनीत</span>
+                        <span class="lang-en">Sincerely Invited By</span>
+                    </h3>
+                    <ul class="names-grid-3col">
+                        <li>
+                            <span class="lang-mr">श्री सुभाष शेषराव नागरे</span>
+                            <span class="lang-en">Shri Subhash Sheshrao Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री सुरेश डिगांबरराव नागरे</span>
+                            <span class="lang-en">Shri Suresh Digambarrao Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री प्रमोद डिगांबरराव नागरे</span>
+                            <span class="lang-en">Shri Pramod Digambarrao Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री नंदेश शेषराव नागरे</span>
+                            <span class="lang-en">Shri Nandesh Sheshrao Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री गजानन भिमराव नागरे (शिक्षक)</span>
+                            <span class="lang-en">Shri Gajanan Bhimrao Nagre (Teacher)</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री संतोष भिमराव नागरे</span>
+                            <span class="lang-en">Shri Santosh Bhimrao Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री अशोक शेषराव नागरे</span>
+                            <span class="lang-en">Shri Ashok Sheshrao Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री विलास भिमराव नागरे</span>
+                            <span class="lang-en">Shri Vilas Bhimrao Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री नागोराव रंगराव नागरे</span>
+                            <span class="lang-en">Shri Nagorao Rangrao Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री ज्ञानेश्वर विठ्ठल नागरे</span>
+                            <span class="lang-en">Shri Dnyaneshwar Vitthal Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री शिवाजी भिमराव नागरे (पोलीस)</span>
+                            <span class="lang-en">Shri Shivaji Bhimrao Nagre (Police)</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री शिवाजी दत्तराव नागरे</span>
+                            <span class="lang-en">Shri Shivaji Dattarao Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री गोपाल रंगराव नागरे</span>
+                            <span class="lang-en">Shri Gopal Rangrao Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री सुभाष विठ्ठल नागरे</span>
+                            <span class="lang-en">Shri Subhash Vitthal Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री अनिल निळकंठराव नागरे (पोलीस)</span>
+                            <span class="lang-en">Shri Anil Nilkanthrao Nagre (Police)</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री सुनिल भोजराव नागरे (पोलीस)</span>
+                            <span class="lang-en">Shri Sunil Bhojrao Nagre (Police)</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री गणेश तेजराव नागरे</span>
+                            <span class="lang-en">Shri Ganesh Tejrao Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री श्याम भोजराव नागरे (MBA)</span>
+                            <span class="lang-en">Shri Shyam Bhojrao Nagre (MBA)</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री अजय भोजराव नागरे</span>
+                            <span class="lang-en">Shri Ajay Bhojrao Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">चि. योगेश तेजराव नागरे (M.A. M.Lib)</span>
+                            <span class="lang-en">Chi. Yogesh Tejrao Nagre (M.A. M.Lib)</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">चि. अनिकेत तेजराव नागरे</span>
+                            <span class="lang-en">Chi. Aniket Tejrao Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">चि. निखिलेश सुरेश नागरे (MBBS)</span>
+                            <span class="lang-en">Chi. Nikhilesh Suresh Nagre (MBBS)</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">चि. सचिन सुभाष नागरे</span>
+                            <span class="lang-en">Chi. Sachin Subhash Nagre</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">चि. रितेश विलास नागरे (B.E. Civil)</span>
+                            <span class="lang-en">Chi. Ritesh Vilas Nagre (B.E. Civil)</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">चि. प्रणित सुरेश नागरे (B.Tech CS)</span>
+                            <span class="lang-en">Chi. Pranit Suresh Nagre (B.Tech CS)</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">चि. राहुल अशोक नागरे</span>
+                            <span class="lang-en">Chi. Rahul Ashok Nagre</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Welcoming Committee / स्वागोतोत्सुक -->
+                <div class="invitees-card-panel glass-card">
+                    <h3>
+                        <span class="lang-mr">स्वागोतोत्सुक</span>
+                        <span class="lang-en">Welcoming Committee</span>
+                    </h3>
+                    <ul class="names-flex-list">
+                        <li>
+                            <span class="lang-mr">श्री. अरविंद शंकरराव डोंगरे (अकोला)</span>
+                            <span class="lang-en">Shri Arvind Shankarrao Dongre (Akola)</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री. देवनाथ रामराव सिरसाट (वरूळ-जळका)</span>
+                            <span class="lang-en">Shri Devnath Ramrao Sirsat (Varul-Jalka)</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री. सचिन मनोहरराव जायभाये (वाशिम)</span>
+                            <span class="lang-en">Shri Sachin Manoharrao Jaybhaye (Washim)</span>
+                        </li>
+                        <li>
+                            <span class="lang-mr">श्री. अमित विठ्ठलराव बडे (कारंजा)</span>
+                            <span class="lang-en">Shri Amit Vitthalrao Bade (Karanja)</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Kids' Sweet Invitation / बालहट्ट -->
+                <div class="kids-invites-container">
+                    
+                    <!-- Groom's Side Kids -->
+                    <div class="kids-card">
+                        <i class="fas fa-child"></i>
+                        <h4>
+                            <span class="lang-mr">"आमच्या दादाच्या लग्नाला यायचं बरं का!"</span>
+                            <span class="lang-en">"Please come to my big brother's wedding!"</span>
+                        </h4>
+                        <p class="lang-mr">
+                            राम, शाम, सार्थक, जय, शिवम, ओम, अर्जुन, भावेश, आदित्य, संचित, सुरज, सोहम, श्रेयांश, पुनीत, तन्मय, यश, प्रांश, क्रियांश
+                        </p>
+                        <p class="lang-en">
+                            Ram, Sham, Sarthak, Jay, Shivam, Om, Arjun, Bhavesh, Aditya, Sanchit, Suraj, Soham, Shreyansh, Punit, Tanmay, Yash, Pransh, Kriyansh
+                        </p>
+                    </div>
+
+                    <!-- Bride's Side Kids -->
+                    <div class="kids-card">
+                        <i class="fas fa-child"></i>
+                        <h4>
+                            <span class="lang-mr">"आमच्या मामाच्या लग्नाला यायचं बरं का!"</span>
+                            <span class="lang-en">"Please come to my maternal uncle's wedding!"</span>
+                        </h4>
+                        <p class="lang-mr">
+                            चि. विराज जायभाये, चि. सौम्या बडे
+                        </p>
+                        <p class="lang-en">
+                            Chi. Viraj Jaybhaye, Chi. Soumya Bade
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="gallery-section reveal">
+            <div class="section-title">
+                <h2>
+                    <span class="lang-mr">पूर्व-विवाह आठवणी</span>
+                    <span class="lang-en">Pre-Wedding Memories</span>
+                </h2>
+                <div class="title-separator"></div>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="prewed1.jpg" alt="Memory 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="prewed2.jpg" alt="Memory 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="prewed3.jpg" alt="Memory 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="prewed4.jpg" alt="Memory 4">
+                </div>
+            </div>
+        </section>
+
+        <!-- Venue Section -->
+        <section id="venue" class="venue-section reveal">
+            <div class="section-title">
+                <h2>
+                    <span class="lang-mr">लग्न स्थळाचा नकाशा</span>
+                    <span class="lang-en">Getting There</span>
+                </h2>
+                <div class="title-separator"></div>
+            </div>
+            <div class="venue-image-container">
+                <div class="venue-image-wrapper">
+                    <img src="venue.jpg" alt="Satyam Palace Venue">
+                    <div class="corner-ornament top-left"></div>
+                    <div class="corner-ornament top-right"></div>
+                    <div class="corner-ornament bottom-left"></div>
+                    <div class="corner-ornament bottom-right"></div>
+                </div>
+            </div>
+            <div class="map-container">
+                <!-- Embedded Google Map for Satyam Palace -->
+                <iframe src="https://maps.google.com/maps?q=Satyam%20Palace,%20Akot&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="location-btn-container">
+                <a href="https://maps.app.goo.gl/nYc4Ss8DmcuF51cW6" target="_blank" class="btn-premium">
+                    <span class="lang-mr">स्थळ नकाशावर पाहा</span>
+                    <span class="lang-en">View Location on Map</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Final Scene -->
+        <section id="final" class="final-section reveal">
+            <div class="glowing-bg"></div>
+            <div class="final-content">
+                <h2 class="marathi-title">
+                    <span class="lang-mr">आपली उपस्थिती हेच आमच्यासाठी सर्वात मोठे आशीर्वाद आहे.</span>
+                    <span class="lang-en">Your presence is our biggest blessing.</span>
+                </h2>
+                <p>
+                    <span class="lang-mr">आम्ही आपल्या स्नेहमय उपस्थितीची वाट पाहत आहोत.</span>
+                    <span class="lang-en">We await your gracious presence.</span>
+                </p>
+                <div class="ganesha-footer">॥ शुभम भवतु ॥</div>
+            </div>
+        </section>
+
+        <!-- Calendar Reminder Modal -->
+        <div id="calendarModal" class="modal-overlay">
+            <div class="modal-content glass-card">
+                <button id="closeModalBtn" class="close-btn" aria-label="Close Modal">&times;</button>
+                <i class="fas fa-calendar-check modal-icon"></i>
+                <h3>
+                    <span class="lang-mr">स्मरणपत्र सेट करा</span>
+                    <span class="lang-en">Set a Reminder</span>
+                </h3>
+                <p>
+                    <span class="lang-mr">हा विशेष दिवस विसरू नका! तुमचे स्मरणपत्र कसे सेट करायचे ते निवडा:</span>
+                    <span class="lang-en">Don't miss the special day! Choose how you would like to set your reminder:</span>
+                </p>
+                <div class="calendar-options">
+                    <a id="googleCalBtn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Prasad+%26+Arpita%27s+Wedding&dates=20260703T065600Z/20260703T105600Z&details=You+are+cordially+invited+to+the+wedding+ceremony+of+Prasad+and+Arpita.%0A%0AMuhurt%3A+12%3A26+PM%0AVenue%3A+Satyam+Palace%2C+Akola+Road%2C+Akot%0A%0AWe+look+forward+to+your+presence%21&location=Satyam+Palace%2C+Akola+Road%2C+Akot" target="_blank" class="btn-premium calendar-btn">
+                        <i class="fab fa-google"></i> 
+                        <span class="lang-mr">गूगल कॅलेंडर</span>
+                        <span class="lang-en">Google Calendar</span>
+                    </a>
+                    <button id="icsCalBtn" class="btn-premium calendar-btn">
+                        <i class="fas fa-calendar-plus"></i> 
+                        <span class="lang-mr">ऍपल / इतर कॅलेंडर (.ics)</span>
+                        <span class="lang-en">Apple / Other Calendars (.ics)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
